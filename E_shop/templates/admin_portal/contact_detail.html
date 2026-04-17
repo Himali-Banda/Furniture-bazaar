@@ -1,0 +1,54 @@
+{% extends 'admin_portal/base.html' %}
+
+{% block title %}Contact Details - Admin Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Contact Message Details</h4>
+                    <a href="{% url 'contact_list' %}" class="btn btn-sm btn-light">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Name</label>
+                        <p class="fs-5">{{ contact.name }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Email</label>
+                        <p class="fs-5"><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Subject</label>
+                        <p class="fs-5">{{ contact.subject }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Message</label>
+                        <div class="alert alert-light border">
+                            {{ contact.message|linebreaks }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Date</label>
+                        <p class="fs-5">{{ contact.date|date:"d M Y, H:i" }}</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{% url 'contact_delete' contact.id %}" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Delete Message
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

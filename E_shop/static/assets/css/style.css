@@ -1,0 +1,28 @@
+/* Custom styles for Furniture Bazaar */
+
+/* Header navigation area - brown theme */
+.header-nav-area {
+    background-color: #5C4033;
+    /* primary brown */
+}
+
+/* Sticky nav */
+.sticky-nav {
+    background-color: #5C4033 !important;
+}
+
+/* Menu fixed style */
+.sticky-nav.menu_fixed.style-1 {
+    background-color: #3E2723 !important;
+}
+
+/* Links hover color - brown/gold theme */
+header .header-top .top-nav ul li a:hover {
+    color: #D4A574;
+}
+
+header .header-top .top-nav ul li a i {
+    color: #D4A574;
+}
+
+/* Other elements can be customized as needed */

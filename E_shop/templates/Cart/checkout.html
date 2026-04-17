@@ -1,0 +1,203 @@
+{% extends 'Main/base.html' %}
+{% block content %}
+{% load static %}
+{% load cart_tag %}
+
+<form method="post" action="{% url 'place_order' %}">
+    {% csrf_token %}
+    <div class="checkout-area pt-100px pb-100px">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="billing-info-wrap">
+                        <h3>Billing Details</h3>
+
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6">
+                                <div class="billing-info mb-4">
+                                    <label>First Name</label>
+                                    <input type="text" value="{{user.first_name}}" name="firstname" />
+                                    <input type="text" value="{{order_id}}" name="order_id" hidden />
+                                    <input type="text" value="{{payment}}" name="payment" hidden />
+                                    <input type="hidden" name="payment_method" value="netbanking" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="billing-info mb-4">
+                                    <label>Last Name</label>
+                                    <input type="text" value="{{user.last_name}}" name="lastname" />
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12">
+                                <div class="billing-select mb-4">
+                                    <label>Country</label>
+                                    <select name="contry">
+                                        <option>Select a country</option>
+                                        <option>India</option>
+                                        <option>Japan</option>
+                                        <option>Bahrain</option>
+                                        <option>Bangladesh</option>
+                                        <option>Barbados</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="billing-info mb-4">
+                                    <label>Street Address</label>
+                                    <input class="billing-address" placeholder="House number and street name"
+                                        type="text" name="address" />
+                                    <input placeholder="Apartment, suite, unit etc." type="text" name="address" />
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="billing-info mb-4">
+                                    <label>Town / City</label>
+                                    <input type="text" name="city" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="billing-info mb-4">
+                                    <label>State</label>
+                                    <input type="text" name="state" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="billing-info mb-4">
+                                    <label>Postcode / ZIP</label>
+
+                                    <input name="postcode" type="text" pattern="[0-9]*">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="billing-info mb-4">
+                                    <label for="phone"><i class="fa fa-phone"></i> Enter your phone number:</label>
+                                    <input type="tel" id="phone" name="phone" pattern="[7-9]{1}[0-9]{9}" required />
+
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="billing-info mb-4">
+                                    <label>Email Address</label>
+                                    <input type="text" value="{{user.email}}" name="email" />
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <div class="col-lg-5 mt-md-30px mt-lm-30px ">
+                    <div class="your-order-area">
+                        <h3>Your order</h3>
+                        <div class="your-order-wrap gray-bg-4">
+                            <div class="your-order-product-info">
+                                <div class="your-order-top">
+                                    <ul>
+                                        <li>Product</li>
+                                        <li>Total</li>
+                                    </ul>
+                                </div>
+                                <div class="your-order-middle">
+                                    <ul>
+                                        {% for key,value in request.session.cart.items %}
+                                        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e0e0e0;">
+                                            <div style="flex: 1;">
+                                                {% if value.image %}
+                                                    {% if value.image|slice:":6" == "/media" %}
+                                                        <img src="{{ value.image }}" 
+                                                             alt="Product" style="max-width: 60px; max-height: 60px; object-fit: cover; border-radius: 4px; margin-right: 10px; display: inline-block; vertical-align: middle;" />
+                                                    {% else %}
+                                                        <img src="/{{ value.image }}" 
+                                                             alt="Product" style="max-width: 60px; max-height: 60px; object-fit: cover; border-radius: 4px; margin-right: 10px; display: inline-block; vertical-align: middle;" />
+                                                    {% endif %}
+                                                {% endif %}
+                                                <span class="order-middle-left" style="display: inline-block; vertical-align: middle;">{{value.name |truncatewords:3}} X {{value.quantity}}</span>
+                                            </div>
+                                            <span class="order-price">{{ value.price|multiply:value.quantity }}</span>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                <div class="your-order-bottom">
+                                    <ul>
+                                        <li class="your-order-shipping">Shipping</li>
+                                        <li>Free shipping</li>
+                                    </ul>
+                                </div>
+                                <div class="your-order-total">
+                                    <ul>
+                                        <li class="order-total">Total</li>
+                                        <li style="color:#333;font-weight:bold;">₹ <input value="{{cart_total_amount}}"
+                                                name="amout" readonly
+                                                style="border-color:#ccc;color:#333;font-weight:700;" /></li>
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="payment-method">
+                                <div class="payment-accordion element-mrg">
+                                    <div id="faq" class="panel-group">
+                                        <div class="panel panel-default single-my-account m-0">
+                                            <div class="panel-heading my-account-title">
+                                                <h4 class="panel-title"><a data-bs-toggle="collapse"
+                                                        href="#my-account-1" class="collapsed"
+                                                        aria-expanded="true">Direct bank transfer</a>
+                                                </h4>
+                                            </div>
+                                            <div id="my-account-1" class="panel-collapse collapse show"
+                                                data-bs-parent="#faq">
+                                                <div class="panel-body">
+                                                    <p>Please send a check to Store Name, Store Street, Store Town,
+                                                        Store State / County, Store Postcode.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel panel-default single-my-account m-0">
+                                            <div class="panel-heading my-account-title">
+                                                <h4 class="panel-title"><a data-bs-toggle="collapse"
+                                                        href="#my-account-2" aria-expanded="false"
+                                                        class="collapsed">Check payments</a></h4>
+                                            </div>
+                                            <div id="my-account-2" class="panel-collapse collapse"
+                                                data-bs-parent="#faq">
+                                                <div class="panel-body">
+                                                    <p>Please send a check to Store Name, Store Street, Store Town,
+                                                        Store State / County, Store Postcode.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel panel-default single-my-account m-0">
+                                            <div class="panel-heading my-account-title">
+                                                <h4 class="panel-title"><a data-bs-toggle="collapse"
+                                                        href="#my-account-3">Cash on
+                                                        delivery</a></h4>
+                                            </div>
+                                            <div id="my-account-3" class="panel-collapse collapse"
+                                                data-bs-parent="#faq">
+                                                <div class="panel-body">
+                                                    <p>Please send a check to Store Name, Store Street, Store Town,
+                                                        Store State / County, Store Postcode.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Place-order mt-25 text-center">
+                            <!-- inline button instead of nested link to avoid default blue link style -->
+                            <button type="submit" class="btn btn-brown text-white"
+                                style="background-color:#6d4f3f; border-color:#6d4f3f;">Continue</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% endblock %}

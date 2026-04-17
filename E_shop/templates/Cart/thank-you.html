@@ -1,0 +1,39 @@
+{% extends 'Main/base.html' %}
+{% block content %}
+{% load static %}
+
+<!-- Thank You area start -->
+<div class="thank-you-area">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-8">
+                <div class="inner_complated">
+                    <div class="img_cmpted"><img src="{% static 'assets/images/icons/cmpted_logo.png' %}" alt=""></div>
+                    <p class="dsc_cmpted">Thank you for ordering in our store.
+                    </p>
+                    <div class="btn_cmpted" style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center;">
+                        {% if request.session.last_order_id %}
+                        <a href="{% url 'order_tracking_detail' request.session.last_order_id %}" class="shop-btn"
+                            style="display:inline-flex; align-items:center; justify-content:center; min-width:220px; background-color:#5C4033; border:1px solid #5C4033; color:#fff; padding:14px 32px; border-radius:10px; text-transform:uppercase; font-weight:700; letter-spacing:0.7px; transition:background-color 0.2s ease; text-decoration:none;">
+                            <i class="fa fa-truck" style="margin-right:8px;"></i>Track Order</a>
+                        <a href="{% url 'generate_pdf' %}" class="shop-btn"
+                            style="display:inline-flex; align-items:center; justify-content:center; min-width:220px; background-color:#d4a574; border:1px solid #d4a574; color:#2f1f0f; padding:14px 32px; border-radius:10px; text-transform:uppercase; font-weight:700; letter-spacing:0.7px; transition:background-color 0.2s ease; text-decoration:none;">
+                            Invoice PDF</a>
+                        {% endif %}
+                        <a href="{% url 'feedback' %}" class="shop-btn"
+                            style="display:inline-flex; align-items:center; justify-content:center; min-width:220px; background-color:#d4a574; border:1px solid #d4a574; color:#2f1f0f; padding:14px 32px; border-radius:10px; text-transform:uppercase; font-weight:700; letter-spacing:0.7px; transition:background-color 0.2s ease; text-decoration:none;">Give
+                            Feedback</a>
+                    </div>
+                </div>
+                <div class="main_quickorder text-align-center">
+                    <h3 class="title">Call Us for Quick Order</h3>
+                    <div class="cntct typewriter-effect"><span class="call_desk"><a href="tel:+01234567890"
+                                id="typewriter_num">+919586370265</a></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Thank You area end -->
+
+{% endblock %}

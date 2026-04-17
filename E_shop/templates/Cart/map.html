@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Other head elements -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+    <style>
+        /* Add styles for the map container */
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HSR MART</h1>
+    </header>
+
+    <main>
+        <section id="order_details" class="order_details">
+            <h2>Order Details</h2>
+            <div class="order-info">
+                <p><strong>ID:</strong> {{ order.id }}</p>
+                <p><strong>Name:</strong> {{ order.firstname }}</p>
+                <p><strong>Delivery Address:</strong> {{ order.address }}, {{ order.city }}, {{ order.postcode }}</p>
+            </div>
+            <div id="map"></div>
+            <br>
+            <div class="bill-info">
+                <p><strong>Total Amount:</strong>{{cart_total_amount}}</p>
+                <p><strong>Payment Status:</strong> {{ order.payment_status }}Paid </p>
+            </div>
+            <button style="background-color: rgb(87, 183, 89);color: #fff;padding: 10px 20px;font-weight: bold;border: none;border-radius: 5px;cursor: pointer;transition: background-color 0.3s ease-in-out;" onclick="markDelivered()" >Mark as Delivered</button>
+        </section>
+
+        <script>
+            // JavaScript code to display the map
+            function initMap() {
+                // Get the delivery address from Django template
+                var address = "{{ order.address }}, {{ order.city }}, {{ order.postcode }}";
+    
+                // Create a Geocoder instance
+                var geocoder = new google.maps.Geocoder();
+    
+                // Get latitude and longitude for the address
+                geocoder.geocode({ 'address': address }, function(results, status) {
+                    if (status === 'OK') {dkk
+                        var map = new google.maps.Map(document.getElementById('map'), {
+                            center: results[0].geometry.location,
+                            zoom: 12
+                        });
+                        var marker = new google.maps.Marker({
+                            map: map,
+                            position: results[0].geometry.location
+                        });
+                    } else {
+                        alert('Geocode was not successful for the following reason: ' + status);
+                    }
+                });
+            }
+        </script>
+        <script>
+            // Call the initMap function when the page loads
+            initMap();
+        </script>
+
+<script>
+    function markDelivered() {
+        // Make an AJAX request to Django backend to remove entry from the database
+        var orderId = "{{ order.id }}"; // Assuming you have an order ID to identify the entry
+
+        // Send a POST request to your Django view using Fetch API or XMLHttpRequest
+        fetch(`/mark_as_delivered/${orderId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}' // Ensure you have CSRF token included
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                // Entry removed successfully, update UI or perform any necessary actions
+                alert('Delivered Successfully!');
+                window.location.href = '/order'; 
+            } else {
+                // Handle errors if needed
+                alert('Failed to mark as delivered.');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while processing the request.');
+        });
+    }
+</script>
+
+    </main>
+
+    <footer>
+        &copy; 2023 HSR MART
+    </footer>
+</body>
+</html>

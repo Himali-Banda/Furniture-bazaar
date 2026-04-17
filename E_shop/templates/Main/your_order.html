@@ -1,0 +1,355 @@
+{% extends 'Main/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .orders-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .orders-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px;
+        background: linear-gradient(135deg, var(--primary-brown), var(--secondary-brown));
+        color: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .orders-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .orders-grid {
+        display: grid;
+        gap: 20px;
+    }
+
+    .order-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .order-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .order-header {
+        background: linear-gradient(90deg, var(--primary-brown), var(--secondary-brown));
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .order-id {
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .order-status {
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-processing {
+        background: #cce5ff;
+        color: #004085;
+    }
+
+    .status-shipped {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+
+    .status-delivered {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-cancelled {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .order-body {
+        padding: 20px;
+    }
+
+    .order-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        background: #f8f5f0;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 3px solid var(--accent-gold);
+    }
+
+    .info-item strong {
+        color: var(--primary-brown);
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+    }
+
+    .info-item span {
+        color: #555;
+        font-weight: 500;
+    }
+
+    .order-items {
+        margin-top: 20px;
+    }
+
+    .order-items h4 {
+        color: var(--primary-brown);
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .item-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .item-row {
+        display: flex;
+        align-items: center;
+        background: #f8f5f0;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .item-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+        object-fit: cover;
+        margin-right: 15px;
+    }
+
+    .item-details {
+        flex: 1;
+    }
+
+    .item-name {
+        font-weight: 600;
+        color: var(--primary-brown);
+        margin-bottom: 3px;
+    }
+
+    .item-meta {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .order-actions {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e8dcc8;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-track {
+        background: linear-gradient(90deg, var(--primary-brown), var(--secondary-brown));
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-track:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(92, 64, 51, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-details {
+        background: var(--accent-gold);
+        color: var(--primary-brown);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-details:hover {
+        background: #C49258;
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+    }
+
+    .no-orders {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .no-orders h3 {
+        color: var(--primary-brown);
+        margin-bottom: 15px;
+    }
+
+    .no-orders p {
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    @media (max-width: 768px) {
+        .orders-container {
+            padding: 10px;
+        }
+
+        .orders-header {
+            padding: 20px;
+        }
+
+        .orders-header h1 {
+            font-size: 2rem;
+        }
+
+        .order-header {
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .order-info {
+            grid-template-columns: 1fr;
+        }
+
+        .order-actions {
+            justify-content: center;
+        }
+
+        .item-row {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .item-image {
+            margin-right: 0;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+
+<div class="orders-container">
+    <div class="orders-header">
+        <h1><i class="fa fa-shopping-bag" aria-hidden="true"></i> Your Orders</h1>
+        <p>Track and manage your furniture orders</p>
+    </div>
+
+    {% if orders %}
+    <div class="orders-grid">
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <div class="order-id">Order #{{ order.id }}</div>
+                <div class="order-status status-{{ order.status|lower }}">
+                    {{ order.status }}
+                </div>
+            </div>
+
+            <div class="order-body">
+                <div class="order-info">
+                    <div class="info-item">
+                        <strong>Date</strong>
+                        <span>{{ order.date|date:"M d, Y H:i" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Total Amount</strong>
+                        <span>₹{{ order.amout }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Payment</strong>
+                        <span>{{ order.paid|yesno:"Paid,Pending" }}</span>
+                    </div>
+                    {% if order.tracking_number %}
+                    <div class="info-item">
+                        <strong>Tracking</strong>
+                        <span>{{ order.tracking_number }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% comment %} Order Items Section {% endcomment %}
+                <div class="order-items">
+                    <h4>Order Items</h4>
+                    <div class="item-list">
+                        {% for item in order.orderitem_set.all %}
+                        <div class="item-row">
+                            {% if item.image_url %}
+                            <img src="{{ item.image_url }}" alt="{{ item.product }}" class="item-image">
+                            {% elif item.image %}
+                            <img src="{{ item.image }}" alt="{{ item.product }}" class="item-image">
+                            {% else %}
+                            <img src="{% static 'assets/images/placeholder.png' %}" alt="placeholder"
+                                class="item-image">
+                            {% endif %}
+                            <div class="item-details">
+                                <div class="item-name">{{ item.product }}</div>
+                                <div class="item-meta">
+                                    Quantity: {{ item.quantity }} | Price: ₹{{ item.price }} | Total: ₹{{ item.total }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="order-actions">
+                    <a href="{% url 'order_tracking_detail' order.id %}" class="btn-track">Track this order</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-orders">
+        <h3>No orders found</h3>
+        <p>You haven’t placed any orders yet. Start shopping and track your order history here.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

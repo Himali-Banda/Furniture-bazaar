@@ -1,0 +1,105 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<center>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <thead>
+        <tr>
+            <th>Crud</th>&nbsp;&nbsp;&nbsp;&nbsp;
+        </tr>
+    </thead>
+    <br>
+    <tbody>
+        {% for i in product %}
+        <br>
+        <tr>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.unique_id}}</td>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.image}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.name}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.price}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.condition}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.information}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.description}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.stock}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.status}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.created_date}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.categories}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.brand}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.colour}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.filter_price}}</td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+            <td><a href="{% url 'deleteCategory' i.id %}"
+                class="btn btn-danger btn-sm">delete<i class="fa fa-trash"></i></a></td>  &nbsp;&nbsp;&nbsp;
+                 <td><a href="{% url 'updateCategory' i.id %}"
+                    class="btn btn-danger btn-sm">update<i class="fa fa-trash"></i></a></td>    &nbsp;&nbsp;&nbsp;
+            <td><a href="{% url 'bulkUpload' %}" class="btn btn-success">Bulk Upload</a> &nbsp;&nbsp;&nbsp;</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</body>
+</center>
+</html>
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<center>
+<table>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <br><br>
+
+    <thead>
+        <tr>
+            <th>Title</th>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <th>Description</th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <th>Actions</th>&nbsp;&nbsp;&nbsp;&nbsp;
+        </tr>
+    </thead>
+    <br>
+    <tbody>
+        {% for i in product %}
+        <br>
+        <tr>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.name | truncatewords:5}}</td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td>{{i.price}}</td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td><a href="{% url 'deleteCategory' i.unique_id %}"
+                class="btn btn-danger btn-sm">delete<i class="fa fa-trash"></i></a></td>  &nbsp;&nbsp;&nbsp;
+                 <td><a href="{% url 'updateCategory' i.unique_id %}"
+                    class="btn btn-danger btn-sm">update<i class="fa fa-trash"></i></a></td>    &nbsp;&nbsp;&nbsp;
+             <td><a href="{% url 'bulkUpload' %}" class="btn btn-success">Bulk Upload</a></td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        </tr>
+        {% endfor %}
+    </tbody>
+</body>
+</table>
+</center>
+</html>
+

@@ -1,0 +1,28 @@
+{% extends 'admin_portal/base.html' %}
+
+{% block title %}Delete Contact - Admin Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Confirm Delete</h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Are you sure you want to delete this contact message?</p>
+                    <p><strong>From:</strong> {{ contact.name }} ({{ contact.email }})</p>
+                    <p><strong>Subject:</strong> {{ contact.subject }}</p>
+
+                    <form method="POST" class="mt-3">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                        <a href="{% url 'contact_list' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

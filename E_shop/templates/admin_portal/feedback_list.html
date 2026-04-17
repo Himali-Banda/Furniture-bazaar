@@ -1,0 +1,123 @@
+{% extends 'admin_portal/base.html' %}
+
+{% block title %}Feedback - Admin Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Feedback</h2>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form method="GET" class="d-flex gap-2">
+                <input type="text" name="search" class="form-control" placeholder="Search feedback by name or email..."
+                    value="{{ search_query }}">
+                <button type="submit" class="btn btn-outline-primary">Search</button>
+                {% if search_query %}
+                <a href="{% url 'feedback_list' %}" class="btn btn-outline-secondary">Clear</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="alert-container mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row">
+        {% for feedback in feedbacks %}
+        <div class="col-md-6 mb-3">
+            <div class="card h-100" style="border: 1px solid #E8DCC8; border-radius: 10px;">
+                <div class="card-header"
+                    style="background: linear-gradient(90deg, #5C4033 0%, #8B6F47 100%); color: white; border-bottom: 3px solid #D4A574; padding: 12px 15px;">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div style="flex: 1; min-width: 0;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                                <span
+                                    style="background: rgba(255,255,255,0.45); color: #3E2723; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;">#{{
+                                    feedback.id }}</span>
+                                <h6 class="mb-0"
+                                    style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #FFFFFF; font-weight: 700;">
+                                    👤 {{ feedback.fname|default:'Guest'|title }}</h6>
+                            </div>
+                            <small style="opacity: 0.85; color: rgba(255,255,255,0.85); font-size: 12px;">{{
+                                feedback.date|date:"d M Y, H:i" }}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 12px 15px;">
+                    <p class="mb-2" style="margin-bottom: 8px;">
+                        <strong style="color: #5C4033; font-size: 13px;">📧 Email:</strong><br>
+                        <a href="mailto:{{ feedback.email }}"
+                            style="color: #5C4033; text-decoration: none; word-break: break-all; font-size: 12px; font-weight: 600;">{{
+                            feedback.email|default:'-' }}</a>
+                    </p>
+                    <p class="card-text mb-0">
+                        <strong style="color: #5C4033; font-size: 13px;">💬 Message:</strong><br>
+                        <span style="color: #666; font-size: 12px;">{{ feedback.message|truncatewords:20 }}</span>
+                    </p>
+                </div>
+                <div class="card-footer bg-white" style="padding: 8px 12px;">
+                    <a href="{% url 'feedback_view' feedback.id %}" class="btn btn-sm btn-info"
+                        style="padding: 4px 10px; font-size: 12px;">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                    <a href="{% url 'feedback_delete' feedback.id %}" class="btn btn-sm btn-danger"
+                        style="padding: 4px 10px; font-size: 12px;">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center" role="alert">
+                No feedback found
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if feedbacks.has_other_pages %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if feedbacks.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ feedbacks.previous_page_number }}">Previous</a>
+            </li>
+            {% endif %}
+
+            {% for num in feedbacks.paginator.page_range %}
+            {% if feedbacks.number == num %}
+            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+            {% endfor %}
+
+            {% if feedbacks.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ feedbacks.next_page_number }}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ feedbacks.paginator.num_pages }}">Last</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

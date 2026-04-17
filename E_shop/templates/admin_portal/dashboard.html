@@ -1,0 +1,214 @@
+{% extends 'admin_portal/base.html' %}
+
+{% block title %}Dashboard - Admin Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding: 15px 20px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 style="color: #5C4033; font-weight: 700; font-size: 28px;">📊 Admin Dashboard</h1>
+        <div style="font-size: 12px; color: #666;">{{ "now"|date:"d M Y" }}</div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-3">
+        <div class="col-md-3 mb-2">
+            <a href="{% url 'product_list' %}" class="text-decoration-none">
+                <div class="card" style="border-left: 5px solid #66BB6A;">
+                    <div class="card-body" style="padding: 12px;">
+                        <h6 class="text-muted mb-1" style="font-size: 12px;">Products</h6>
+                        <h3 style="color: #66BB6A; font-weight: 700; margin: 0;">{{ products_count }}</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a href="{% url 'order_list' %}" class="text-decoration-none">
+                <div class="card" style="border-left: 5px solid #42A5F5;">
+                    <div class="card-body" style="padding: 12px;">
+                        <h6 class="text-muted mb-1" style="font-size: 12px;">Orders</h6>
+                        <h3 style="color: #42A5F5; font-weight: 700; margin: 0;">{{ orders_count }}</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a href="{% url 'user_list' %}" class="text-decoration-none">
+                <div class="card" style="border-left: 5px solid #AB47BC;">
+                    <div class="card-body" style="padding: 12px;">
+                        <h6 class="text-muted mb-1" style="font-size: 12px;">Users</h6>
+                        <h3 style="color: #AB47BC; font-weight: 700; margin: 0;">{{ users_count }}</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a href="{% url 'category_list' %}" class="text-decoration-none">
+                <div class="card" style="border-left: 5px solid #FFA726;">
+                    <div class="card-body" style="padding: 12px;">
+                        <h6 class="text-muted mb-1" style="font-size: 12px;">Categories</h6>
+                        <h3 style="color: #FFA726; font-weight: 700; margin: 0;">{{ categories_count }}</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row mb-3">
+        <div class="col-lg-6 mb-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white" style="padding: 10px 15px;">
+                    <h6 class="mb-0" style="font-size: 14px;">📈 Orders Overview</h6>
+                </div>
+                <div class="card-body" style="position: relative; height: 250px; padding: 10px;">
+                    <canvas id="ordersChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white" style="padding: 10px 15px;">
+                    <h6 class="mb-0" style="font-size: 14px;">📊 Products by Status</h6>
+                </div>
+                <div class="card-body" style="position: relative; height: 250px; padding: 10px;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Chart -->
+    <div class="row mb-3">
+        <div class="col-md-12 mb-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white" style="padding: 10px 15px;">
+                    <h6 class="mb-0" style="font-size: 14px;">📉 Monthly Statistics</h6>
+                </div>
+                <div class="card-body" style="position: relative; height: 280px; padding: 10px;">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links & Attributes -->
+    <div class="row">
+        <div class="col-md-6 mb-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white" style="padding: 10px 15px;">
+                    <h6 class="mb-0" style="font-size: 14px;">🔗 Quick Links</h6>
+                </div>
+                <div class="card-body" style="padding: 10px;">
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm d-block mb-1">View
+                        Products</a>
+                    <a href="{% url 'category_list' %}" class="btn btn-outline-primary btn-sm d-block mb-1">View
+                        Categories</a>
+                    <a href="{% url 'order_list' %}" class="btn btn-outline-primary btn-sm d-block mb-1">View
+                        Orders</a>
+                    <a href="{% url 'user_list' %}" class="btn btn-outline-primary btn-sm d-block mb-1">View Users</a>
+                    <a href="{% url 'contact_list' %}" class="btn btn-outline-primary btn-sm d-block mb-1">Contact
+                        Messages</a>
+                    <a href="{% url 'feedback_list' %}" class="btn btn-outline-primary btn-sm d-block">Feedback</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white" style="padding: 10px 15px;">
+                    <h6 class="mb-0" style="font-size: 14px;">📋 Attributes</h6>
+                </div>
+                <div class="card-body" style="padding: 10px;">
+                    <a href="{% url 'brand_list' %}" class="btn btn-outline-primary btn-sm d-block mb-1">Brands</a>
+                    <a href="{% url 'colour_list' %}" class="btn btn-outline-primary btn-sm d-block mb-1">Colours</a>
+                    <a href="{% url 'filter_price_list' %}" class="btn btn-outline-primary btn-sm d-block">Prices</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+
+<script>
+    Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+    Chart.defaults.color = '#666';
+
+    const ordersCtx = document.getElementById('ordersChart');
+    if (ordersCtx) {
+        new Chart(ordersCtx, {
+            type: 'line',
+            data: {
+                labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'Now'],
+                datasets: [{
+                    label: 'Orders',
+                    data: [12, 19, 8, 15, 11, {{ orders_count }}],
+                borderColor: '#42A5F5',
+                backgroundColor: 'rgba(66, 165, 245, 0.1)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4,
+                pointRadius: 4,
+                pointBackgroundColor: '#42A5F5',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2
+            }]
+        },
+            options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { color: '#666', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
+                x: { ticks: { color: '#666', font: { size: 11 } }, grid: { display: false } }
+            }
+        }
+    });
+}
+
+    const statusCtx = document.getElementById('statusChart');
+    if (statusCtx) {
+        new Chart(statusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Published', 'Draft'],
+                datasets: [{
+                    data: [{{ products_count }}, 5],
+                backgroundColor: ['#66BB6A', '#FFA726'],
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        },
+            options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 8 } } }
+        }
+    });
+}
+
+    const monthlyCtx = document.getElementById('monthlyChart');
+    if (monthlyCtx) {
+        new Chart(monthlyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [
+                    { label: 'Products', data: [5, 8, 12, 15, {{ products_count }}, 10], backgroundColor: '#66BB6A', borderRadius: 3, borderWidth: 0
+            },
+                { label: 'Orders', data: [8, 12, 10, 18, {{ orders_count }}, 14], backgroundColor: '#42A5F5', borderRadius: 3, borderWidth: 0 }
+            ]
+        },
+    options: {
+        responsive: true,
+            maintainAspectRatio: false,
+                plugins: { legend: { position: 'top', labels: { font: { size: 11 }, padding: 8 } } },
+        scales: {
+            y: { beginAtZero: true, ticks: { color: '#666', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
+            x: { ticks: { color: '#666', font: { size: 11 } }, grid: { display: false } }
+        }
+    }
+    });
+}
+</script>
+{% endblock %}

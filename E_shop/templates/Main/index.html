@@ -1,0 +1,236 @@
+{% extends 'Main/base.html' %}
+{% block content %}
+{% load static %}
+
+<!-- Hero/Intro Slider Start -->
+<div class="section ">
+    <div class="hero-slider swiper-container slider-nav-style-1 slider-dot-style-1">
+        <!-- Hero slider Active -->
+        <div class="swiper-wrapper">
+            <!-- Single slider item -->
+            <div class="hero-slide-item slider-height-2 swiper-slide bg-color1"
+                data-bg-image="{% static 'assets/images/hero/bg/hero-bg-2-1.webp' %}">
+                <div class="container h-100">
+                    <div class="row h-100 flex-row-reverse">
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 align-self-center sm-center-view">
+                            <div class="hero-slide-content hero-slide-content-2 slider-animated-1">
+                                <h2 class="title-1">Furniture with <br>
+                                    a modern touch </h2>
+                                <span class="price hero-price">
+                                    <span class="mini-title">Only</span>
+                                    <span class="amount">Rs.7000</span>
+                                </span>
+
+                                <a href="{% url 'products' %}" class="btn btn-primary text-capitalize">Shop Now</a>
+                            </div>
+                        </div>
+                        <div
+                            class="col-xl-6 col-lg-6 col-md-6 col-sm-6 d-flex justify-content-center position-relative align-items-center">
+                            <div class="show-case">
+                                <div class="hero-slide-image slider-2">
+                                    <img src="{% static 'assets/images/din.jpg' %}" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Single slider item -->
+            <div class="hero-slide-item slider-height-2 swiper-slide bg-color1"
+                data-bg-image="{% static 'assets/images/hero/bg/hero-bg-2-1.webp' %}">
+                <div class="container h-100">
+                    <div class="row h-100 flex-row-reverse">
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 align-self-center sm-center-view">
+                            <div class="hero-slide-content hero-slide-content-2 slider-animated-1">
+                                <h2 class="title-1">Where quality <br>
+                                    meets comfort </h2>
+                                <span class="price hero-price">
+                                    <span class="mini-title">Only</span>
+                                    <span class="amount">Rs.10000</span>
+                                </span>
+                                <a href="{% url 'products' %}" class="btn btn-primary text-capitalize">Shop Now</a>
+                            </div>
+                        </div>
+                        <div
+                            class="col-xl-6 col-lg-6 col-md-6 col-sm-6 d-flex justify-content-center position-relative align-items-center">
+                            <div class="show-case">
+                                <div class="hero-slide-image slider-2">
+                                    <img src="{% static 'assets/images/sofa.jpg' %}" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination swiper-pagination-white"></div>
+        <!-- Add Arrows -->
+        <div class="swiper-buttons">
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </div>
+</div>
+<!-- Hero/Intro Slider End -->
+
+<!-- Elegant Showcase Banner Start -->
+<!-- <div class="elegant-showcase bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="display-6 text-dark fw-bold">Design + Comfort That Elevates Your Living Space</h2>
+                <p class="text-muted fs-5">Furniture Bazaar crafts premium furniture with modern aesthetics and lasting
+                    quality. Explore curated collections, expert style tips, and same-day delivery across the city.</p>
+                <a href="{% url 'products' %}" class="btn btn-lg btn-primary me-2">Shop Latest Collection</a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-secondary btn-lg">Get Design Advice</a>
+            </div>
+            <div class="col-lg-4 text-center">
+                <img src="{% static 'assets/images/furniture-showcase.png' %}" alt="Elegant furniture"
+                    class="img-fluid rounded-3 shadow" style="max-height:320px;" />
+            </div>
+        </div>
+    </div>
+</div> -->
+<!-- Elegant Showcase Banner End -->
+
+<!-- Product Area Start -->
+<div class="product-area pb-100px">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section-title text-center">
+                    <br>
+
+                    <h2 class="title">Featured Collections</h2>
+                    <p class="text-muted">Discover handpicked premium furniture items that look stunning and last for
+                        years.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            {% if product %}
+            {% for prod in product|slice:":8" %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="product shadow-sm rounded-4 overflow-hidden border border-light"
+                    style="transition: transform .25s ease;">
+                    <div class="text-end p-2">
+                        <span class="badge bg-warning text-dark">{{ prod.condition|default:"New" }}</span>
+                    </div>
+                    <div class="thumb position-relative">
+                        <a href="{% url 'product_detail' prod.id %}" class="image d-block">
+                            <img src="{{ MEDIA_URL }}{{ prod.image }}" alt="{{ prod.name|default:'Premium furniture' }}"
+                                class="img-fluid" style="height:230px; width:100%; object-fit:cover;" />
+                        </a>
+                    </div>
+                    <div class="content p-3">
+                        <h5 class="title mb-2"><a href="{% url 'product_detail' prod.id %}"
+                                class="text-dark text-decoration-none">{{ prod.name|truncatewords:9 }}</a></h5>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <h4 class="text-muted">No products found. Please check back soon.</h4>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="row mt-4">
+            <div class="col text-center">
+                <a href="{% url 'products' %}" class="btn btn-lg btn-outline-secondary">Browse all products</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Product Area End -->
+
+
+<!-- Fashion Area Start -->
+<!-- <div class="fashion-area" data-bg-image="{% static 'assets/images/fashion/fashion-bg.webp' %}">
+    <div class="container h-100">
+        <div class="row justify-content-center align-items-center h-100">
+            <div class="col-12 text-center">
+                <h2 class="title"> <span>Smart Fashion</span> With Smart Devices </h2>
+                <a href="shop-left-sidebar.html" class="btn btn-primary text-capitalize m-auto">Shop All Devices</a>
+            </div>
+        </div>
+    </div>
+</div> -->
+<!-- Fashion Area End -->
+<!-- Feature Area Srart -->
+<div class="feature-area pt-100px pb-100px">
+    <div class="container">
+        <div class="feature-wrapper">
+            <div class="single-feture-col mb-md-30px mb-lm-30px">
+                <!-- single item -->
+                <div class="single-feature">
+                    <div class="feature-icon">
+                        <img src="{% static 'assets/images/icons/1.png' %}" alt="">
+                    </div>
+                    <div class="feature-content">
+                        <h4 class="title">Free Shipping</h4>
+                        <span class="sub-title">Capped at 99 per order</span>
+                    </div>
+                </div>
+            </div>
+            <!-- single item -->
+            <div class="single-feture-col mb-md-30px mb-lm-30px">
+                <div class="single-feature">
+                    <div class="feature-icon">
+                        <img src="{% static 'assets/images/icons/2.png' %}" alt="">
+                    </div>
+                    <div class="feature-content">
+                        <h4 class="title">Card Payments</h4>
+                        <span class="sub-title">12 Months Installments</span>
+                    </div>
+                </div>
+            </div>
+            <!-- single item -->
+            <div class="single-feture-col">
+                <div class="single-feature">
+                    <div class="feature-icon">
+                        <img src="{% static 'assets/images/icons/3.png' %}" alt="">
+                    </div>
+                    <div class="feature-content">
+                        <h4 class="title">Easy Returns</h4>
+                        <span class="sub-title">Shop With Confidence</span>
+                    </div>
+                </div>
+                <!-- single item -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Feature Area End -->
+
+<!-- Inspire Section Start -->
+<div class="inspire-area py-100px bg-white">
+    <div class="container-fluid">
+        <div class="row gx-0 align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <img src="{% static 'assets/images/br.jpg' %}" alt="Elegant home"
+                    class="img-fluid rounded-4 shadow w-100 h-auto" style="object-fit: cover; max-height: 500px;" />
+            </div>
+            <div class="col-lg-6 px-5">
+                <h2 class="mb-3">Create a living space that feels like home</h2>
+                <p class="text-muted fs-5 mb-4">From curated sofas to artisanal wood tables, we deliver designs that
+                    balance clean aesthetics and deep comfort. Explore expert styling guides and enlist our dedicated
+                    design service today.</p>
+                <ul class="list-unstyled text-muted mb-4">
+                    <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Award-winning craftsmanship</li>
+                    <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> 30-day return policy</li>
+                    <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Free installation on orders above
+                        10,000</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-lg btn-primary mb-4" style="margin-bottom: 2rem;">If any
+                    query feel free to contact us</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Inspire Section End -->
+
+{% endblock %}
